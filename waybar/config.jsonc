@@ -1,0 +1,141 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 26,
+    "spacing": 4,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "margin-bottom": 6,
+
+    "modules-left": [
+        "custom/arch",
+        "ext/workspaces",
+        "custom/sep",
+        "mpris"
+    ],
+    "modules-center": [],
+    "modules-right": [
+        "custom/cpucat",
+        "custom/sep",
+        "custom/updates",
+        "custom/sep",
+        "wireplumber",
+        "custom/sep",
+        "cpu",
+        "custom/sep",
+        "memory",
+        "custom/sep",
+        "disk",
+        "custom/sep",
+        "custom/wattage",
+        "custom/sep",
+        "battery",
+        "custom/sep",
+        "clock",
+        "custom/sep",
+        "tray",
+        "custom/power"
+    ],
+
+    "custom/arch": {
+        "format": "  /home/eren ",
+        "tooltip": false,
+        "on-click": "wofi --show drun"
+    },
+
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/updates.sh",
+        "interval": 3600,
+        "on-click": "kitty -e sudo dnf upgrade",
+        "tooltip": false
+    },
+
+    "disk": {
+        "interval": 5,
+        "path": "/",
+        "format": "Disk: {free}",
+        "on-click": "kitty -e sudo dnf autoremove"
+    },
+
+    "ext/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "*": 9
+        }
+    },
+
+    "mpris": {
+        "format": " {artist} - {title}",
+        "format-paused": "󰐊 {artist} - {title}",
+        "max-length": 45,
+        "tooltip": true,
+        "player": "spotify"
+    },
+
+    "custom/cpucat": {
+        "exec": "~/.config/waybar/scripts/catloop.sh",
+        "interval": 1
+    },
+
+    "custom/wattage": {
+        "exec": "~/.config/waybar/scripts/wattage.sh",
+        "interval": 3,
+        "tooltip": false
+    },
+
+    "custom/power": {
+        "format": " ⏻ ",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/powermenu.sh"
+    },
+
+    "wireplumber": {
+        "format": "Vol: {volume}%",
+        "format-muted": "Muted",
+        "on-click": "pavucontrol"
+    },
+
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "tooltip": false
+    },
+
+    "memory": {
+        "format": "Ram: {used}GiB"
+    },
+
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 50,
+            "critical": 15
+        },
+        "on-click": "wlogout",
+        "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+        "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+        "format": "Bat: {capacity}% {icon} {time}",
+        "format-charging": "Bat: {capacity}%  {time}",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "Bat {capacity}%",
+        "format-time": "{H}:{M}",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+    "clock": {
+        "on-click": "pkill -x waycal || waycal",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+
+    "tray": {
+        "spacing": 10
+    },
+
+    "custom/sep": {
+        "format": "│",
+        "interval": "once"
+    }
+}

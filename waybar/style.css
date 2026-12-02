@@ -1,0 +1,143 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(12, 18, 32, 0.90);
+    color: #c8d6eb;
+    border: 1px solid #2b3a55;
+    border-radius: 10px;
+}
+
+#custom-arch,
+#workspaces,
+#mpris,
+#custom-cpucat,
+#custom-updates,
+#custom-wattage,
+#wireplumber,
+#cpu,
+#memory,
+#disk,
+#battery,
+#clock,
+#tray,
+#custom-power {
+    padding: 0 6px;
+    color: #c8d6eb;
+}
+
+#custom-arch {
+    background-color: #182338;
+    color: #8fa6c9;
+    border-radius: 9px 0 0 9px;
+    padding: 0 8px;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    color: #4f6282;
+    background-color: transparent;
+}
+
+#workspaces button:hover {
+    background-color: #182338;
+    color: #c8d6eb;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background-color: #24334d;
+    color: #e6eefc;
+    border-bottom: 2px solid #8fa6c9;
+}
+
+#workspaces button.urgent {
+    background-color: #9cb3d9;
+    color: #0c1220;
+}
+
+#custom-sep {
+    color: #26344d;
+    padding: 0 2px;
+}
+
+#mpris {
+    color: #8fa6c9;
+}
+
+#mpris.paused {
+    color: #4f6282;
+}
+
+#custom-cpucat,
+#custom-updates,
+#custom-wattage {
+    color: #8fa6c9;
+}
+
+#wireplumber.muted {
+    color: #4f6282;
+}
+
+#battery {
+    color: #c8d6eb;
+}
+
+#battery.good {
+    color: #9cb3d9;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #e6eefc;
+}
+
+#battery.warning:not(.charging) {
+    color: #7c90b0;
+}
+
+#battery.critical:not(.charging) {
+    color: #e6eefc;
+    animation-name: blink;
+    animation-duration: 0.8s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: #c8d6eb;
+        color: #0c1220;
+    }
+}
+
+#clock {
+    color: #e6eefc;
+}
+
+#custom-power {
+    background-color: #182338;
+    color: #8fa6c9;
+    border-radius: 0 9px 9px 0;
+    padding: 0 8px;
+}
+
+#custom-power:hover {
+    background-color: #2b3a55;
+    color: #e6eefc;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
